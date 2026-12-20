@@ -1,0 +1,43 @@
+HOW TO OPEN THE CALCULATOR LOCALHOST SERVER
+===========================================
+
+The browser calculator (gui/gui_server.cpp) uses Linux-style networking,
+so it must be built and run inside WSL (Ubuntu), not as a Windows program.
+
+1. OPEN UBUNTU IN THE PROJECT FOLDER
+   - Open File Explorer and go to this project folder.
+   - Click the address bar, type:  wsl
+     and press Enter. An Ubuntu terminal opens already in the project folder.
+   (Or open Ubuntu and "cd" to the folder. Windows drive C: is /mnt/c in WSL.)
+
+2. INSTALL THE COMPILER (only the first time)
+   sudo apt update
+   sudo apt install g++
+
+3. BUILD THE SERVER (again after any code change)
+   g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude gui/gui_server.cpp src/calculator.cpp src/parser.cpp src/ui.cpp -o calculator_gui
+
+4. START THE SERVER
+   ./calculator_gui            (uses port 8080)
+   ./calculator_gui 9000       (or choose another port)
+
+5. OPEN IT IN A BROWSER
+   Go to:  http://localhost:8080
+   (Use the port number you chose in step 4.)
+   Keep the Ubuntu terminal open while you use it.
+
+6. STOP THE SERVER
+   Press Ctrl+C in the Ubuntu terminal.
+
+
+TROUBLESHOOTING
+---------------
+- "Address already in use": another program is using that port.
+  Start with a different port, e.g. ./calculator_gui 9000,
+  then open http://localhost:9000
+- Page won't load: make sure the Ubuntu terminal running the server is
+  still open.
+- 403 error: use http://localhost or http://127.0.0.1 only, not your
+  computer's network address.
+- Note: calculator.exe in this folder is the console version; it does
+  not start a server.
